@@ -1,0 +1,16 @@
+# Client Machine Profile — Edit these details with your real info before sending pitches to real leads.
+name: Ayaan
+studio: PixelChai Studio
+city: Hyderabad
+language: Hinglish
+services:
+- Clinic / shop website, mobile-friendly, with WhatsApp button and Google Maps: Rs 14,999 one time
+- Online appointment booking added to an existing site: Rs 4,999
+- Google Business Profile cleanup + review reply setup: Rs 2,999 / month
+proof: Built 11 websites for Hyderabad bussiness and shops since 2024 (Madhapur, Kukatpally, Tolichowki)
+booking_link: https://cal.com/pixelchai/15min
+call_times: Tue 11:00 am, Wed 4:00 pm, Thu 12:30 pm
+# Optional, only with Relay (WhatsApp) connected. Sandbox: leave relay_number empty and use hello_world.
+relay_number:
+relay_intro_template: client_intro
+relay_followup_template: client_followup

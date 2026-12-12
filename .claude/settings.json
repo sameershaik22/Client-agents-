@@ -1,0 +1,24 @@
+{
+ "permissions": {
+  "allow": [
+   "Bash(python3 .claude/client/jaanch.py:*)",
+   "Bash(python .claude/client/jaanch.py:*)",
+   "Bash(mkdir -p client/:*)",
+   "Bash(ls:*)",
+   "WebSearch",
+   "WebFetch",
+   "Bash(python3 .claude/client/meet.py:*)",
+   "Bash(python .claude/client/meet.py:*)",
+   "mcp__relay__status",
+   "mcp__relay__crm",
+   "mcp__relay__whatsapp_conversations",
+   "mcp__relay__whatsapp_templates"
+  ],
+  "ask": [
+   "mcp__relay__whatsapp_messages"
+  ]
+ },
+ "enabledMcpjsonServers": [
+  "relay"
+ ]
+}

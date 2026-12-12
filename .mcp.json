@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "relay": {
+      "type": "http",
+      "url": "${RELAY_BASE_URL:-https://relay.tinyclaw.online}/mcp",
+      "headers": { "Authorization": "Bearer ${RELAY_API_KEY}" }
+    }
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "name": "Client Machine · 4 AI agents (Kaamchor AI · CLIENT)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 4 · PEECHA (follow-up)\nDay 3 / 7 / 14 follow-ups with dates + aaj ka plan. Download the CSV. Nothing is ever sent by itself.",
+        "height": 330,
+        "width": 640,
+        "color": 6
+      },
+      "id": "486d3fb0-134d-4d73-b32a-e85fdbf63f12",
+      "name": "Note Peecha",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        530
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 · DASTAK (pitch writer)\nOne personal pitch per business from its REAL gap + your profile: Hinglish WhatsApp, English email, tap-to-send link.",
+        "height": 560,
+        "width": 600,
+        "color": 3
+      },
+      "id": "74bb85e7-f0a1-41a2-accc-6c5fc250fc6d",
+      "name": "Note Dastak",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        530
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · JAANCH (auditor)\nOpens every website and checks it: WhatsApp button, booking, Maps, reviews, Google description, footer year, form. No website = biggest gap.",
+        "height": 520,
+        "width": 1060,
+        "color": 4
+      },
+      "id": "9da7da35-32f0-40ce-bd6c-5fcd9967ff97",
+      "name": "Note Jaanch",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · KHOJI (finder)\nNiche + area → Google Maps → real businesses: name, phone, website, rating. Skips closed and duplicate shops.",
+        "height": 360,
+        "width": 440,
+        "color": 7
+      },
+      "id": "8e2080ba-d0cf-4417-a705-2e10c24d8715",
+      "name": "Note Khoji",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Client Machine: kaun sa business, kis area mein?",
+        "formDescription": "Example: Niche = dentists, Area = Kondapur, Hyderabad, How many = 10",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Niche",
+              "placeholder": "dentists",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Area",
+              "placeholder": "Kondapur, Hyderabad",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "How many",
+              "fieldType": "number",
+              "placeholder": "10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f3755b0a-8605-4cbe-a8aa-1ef907cd26e6",
+      "name": "Niche + area",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83a3033c-a2a8-40f6-9594-4751650cbd57",
+              "name": "name",
+              "value": "Ayaan",
+              "type": "string"
+            },
+            {
+              "id": "e0d007b1-206e-409b-93ce-26612a62ceba",
+              "name": "studio",
+              "value": "PixelChai Studio, Hyderabad",
+              "type": "string"
+            },
+            {
+              "id": "3acf0c22-ff1c-445b-a5f1-2577a31070ec",
+              "name": "services",
+              "value": "Clinic / shop website with WhatsApp button + Google Maps: Rs 14,999 one time · Online booking on an existing site: Rs 4,999",
+              "type": "string"
+            },
+            {
+              "id": "346ef878-92b1-4291-96a6-b833bdbbc32e",
+              "name": "proof",
+              "value": "Built 11 websites for Hyderabad clinics and shops since 2024 (Madhapur, Kukatpally, Tolichowki)",
+              "type": "string"
+            },
+            {
+              "id": "0f6fa80b-eeea-4ca5-87d4-24edcf2dde06",
+              "name": "booking_link",
+              "value": "https://cal.com/pixelchai/15min",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "233bfd2a-91c7-45f3-b75f-a2dc98e184b2",
+      "name": "Your profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://places.googleapis.com/v1/places:searchText",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Goog-FieldMask",
+              "value": "places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.rating,places.userRatingCount,places.googleMapsUri,places.businessStatus"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ textQuery: $('Niche + area').first().json.Niche + ' in ' + $('Niche + area').first().json.Area, pageSize: 20, languageCode: 'en' }) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "652e4196-ca89-46e3-92d5-39f78cdf0d50",
+      "name": "Google Maps search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Khoji: one row per real business, no closed shops, no duplicates\nconst f = $('Niche + area').first().json;\nconst max = Number(f['How many'] || 10);\nconst seen = new Set(); const rows = [];\nfor (const page of $input.all()) for (const p of (page.json.places || [])) {\n  if (!p.id || seen.has(p.id) || p.businessStatus === 'CLOSED_PERMANENTLY') continue;\n  seen.add(p.id);\n  rows.push({ json: { name: p.displayName?.text || '', area: f.Area, website: p.websiteUri || '',\n    phone: p.nationalPhoneNumber || p.internationalPhoneNumber || '', rating: p.rating || '', reviews: p.userRatingCount || 0,\n    maps: p.googleMapsUri || '' } });\n}\nreturn rows.slice(0, max);"
+      },
+      "id": "290a258e-9c6c-4f62-a1ae-66b0694f7064",
+      "name": "Clean leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b8cb5b54-949d-4353-8872-3941a8c788a2",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a841c8b8-7bf4-4570-a972-de31c6464cdf",
+      "name": "Has website?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.website }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "html"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "90c0cf97-59c4-4000-81a1-64ce8f4a429c",
+      "name": "Open website",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        80
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Jaanch: only facts visible in the site's own HTML (same checks as jaanch.py)\nconst leads = $('Has website?').all(0);\nconst year = new Date().getFullYear();\nreturn $input.all().map((it, i) => {\n  const lead = leads[i].json;\n  const h = String(it.json.html || '').toLowerCase();\n  if (h.length < 200) return { json: { ...lead, gaps: ['site_down'] } };\n  const has = (re) => re.test(h);\n  const years = [...h.matchAll(/(?:©|&copy;|&#169;|copyright)([^<]{0,40})/g)].flatMap(m => (m[1].match(/\\b20[0-3]\\d\\b/g) || []).map(Number));\n  const y = years.length ? Math.max(...years) : null;\n  const gaps = [];\n  if (!lead.website.startsWith('https://')) gaps.push('no_https');\n  if (!has(/<meta[^>]+name=[\"']?viewport/)) gaps.push('not_mobile');\n  if (!has(/wa\\.me\\/|api\\.whatsapp\\.com|whatsapp:\\/\\/send/)) gaps.push('no_whatsapp');\n  if (!has(/book (an |your )?appointment|book now|appointment|booking|calendly|practo\\.com/)) gaps.push('no_booking');\n  if (!has(/google\\.[a-z.]+\\/maps|maps\\.google|goo\\.gl\\/maps|maps\\.app\\.goo\\.gl/)) gaps.push('no_maps');\n  if (!has(/testimonial|review|google rating|★/)) gaps.push('no_reviews');\n  if (!has(/<meta[^>]+name=[\"']?description[\"']?[^>]+content=[\"'][^\"']{20,}/)) gaps.push('no_meta');\n  if (y && y < year - 1) gaps.push('old_year');\n  if (!has(/<form[\\s\\S]{0,4000}?(name|phone|mobile|email)[\\s\\S]{0,4000}?<\\/form>/)) gaps.push('no_contact_form');\n  return { json: { ...lead, footer_year: y, gaps } };\n});"
+      },
+      "id": "87b9deca-9e3b-42b3-bd53-37837b8c43ff",
+      "name": "Audit site",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "includeOtherFields": true,
+        "jsonOutput": "={{ JSON.stringify({ gaps: ['no_website'] }) }}",
+        "options": {}
+      },
+      "id": "893f494e-4f75-4703-bcea-ca1740f0ec2b",
+      "name": "No website",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1270,
+        320
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5a99038e-c02e-47dc-89f6-0ea4fa885c04",
+      "name": "All audits",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1600,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Jaanch: gaps -> plain words + opportunity score 0-10 (more gaps = easier pitch)\nconst TEXT = { no_website: 'Website hi nahi hai (sirf listing pe)', site_down: 'Website khul nahi rahi', no_https: 'https (lock) nahi hai',\n  not_mobile: 'Phone pe theek se nahi dikhti', no_whatsapp: 'WhatsApp button nahi hai', no_booking: 'Online booking nahi',\n  no_maps: 'Google Maps location nahi lagi', no_reviews: 'Reviews site pe nahi', no_meta: 'Google search description nahi',\n  old_year: 'Footer ka saal purana hai', no_contact_form: 'Contact / enquiry form nahi' };\nconst W = { no_website: 6, site_down: 5, not_mobile: 2, no_whatsapp: 2, no_booking: 2, no_https: 1, no_maps: 1, no_reviews: 1, no_meta: 1, old_year: 1, no_contact_form: 1 };\nreturn $input.all().map(it => {\n  const g = it.json.gaps || [];\n  return { json: { ...it.json, gap_text: g.map(x => TEXT[x]).join(' | '), opportunity: Math.min(10, g.reduce((s, x) => s + (W[x] || 0), 0)) } };\n}).sort((a, b) => b.json.opportunity - a.json.opportunity);"
+      },
+      "id": "5f13ad20-5780-4fbb-a56e-826a797afcbf",
+      "name": "Rank by gaps",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You write ONE short, honest first message from a freelancer to a local business.\nFreelancer profile:\n{{ JSON.stringify($('Your profile').first().json, null, 1) }}\n\nBusiness: {{ $json.name }} ({{ $json.area }})\nWebsite: {{ $json.website || 'none (listing only)' }}\nGaps we really found on their site: {{ $json.gap_text }}\n\nRules:\n- whatsapp: Hinglish, max 60 words, name the ONE biggest real gap, one service + price from the profile, ask for a 15 min call, sign with the freelancer's name.\n- email_subject + email_body: English, max 110 words, same gap, the proof line from the profile, the booking link.\n- followup_day3 / followup_day7 / followup_day14: Hinglish, max 35 words each. Day 3 = one free useful tip about their gap. Day 7 = the proof. Day 14 = polite last message, no more after this.\n- Never invent facts, reviews, numbers or results. Only use the gaps above and the profile.",
+        "hasOutputParser": true
+      },
+      "id": "168e4f9d-eba9-434e-b0b5-c219fbf32660",
+      "name": "Write pitch",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        480,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "id": "1c186b6b-7482-4072-b395-c6db48a2e050",
+      "name": "AI Brain",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"gap_used\": \"No WhatsApp button\",\n  \"whatsapp\": \"Namaste ...\",\n  \"email_subject\": \"...\",\n  \"email_body\": \"Hello ...\",\n  \"followup_day3\": \"...\",\n  \"followup_day7\": \"...\",\n  \"followup_day14\": \"...\"\n}"
+      },
+      "id": "cfd6f50b-4e39-46f3-9e27-7c4cb722bf39",
+      "name": "Pitch format",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        620,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Dastak: tap-to-send WhatsApp link (you still press send yourself)\nconst rows = $('Rank by gaps').all();\nreturn $input.all().map((it, i) => {\n  const lead = rows[i].json, p = it.json.output || {};\n  const num = String(lead.phone || '').replace(/\\D/g, '').replace(/^0/, '');\n  const wa = num ? 'https://wa.me/' + (num.length === 10 ? '91' + num : num) + '?text=' + encodeURIComponent(p.whatsapp || '') : '';\n  return { json: { ...lead, ...p, whatsapp_link: wa } };\n});"
+      },
+      "id": "0879ae31-c3f3-4f14-8a60-0d2d4e81d4a7",
+      "name": "WhatsApp link",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Peecha: day 3 / 7 / 14 follow-ups with real dates. Max 3, then stop.\nconst day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };\nconst out = [];\nfor (const it of $input.all()) {\n  const l = it.json;\n  out.push({ json: { date: day(0), business: l.name, step: 'first message', score: l.opportunity, gap: l.gap_used || l.gap_text, message: l.whatsapp, link: l.whatsapp_link, email_subject: l.email_subject, email_body: l.email_body } });\n  for (const [n, k] of [[3, 'followup_day3'], [7, 'followup_day7'], [14, 'followup_day14']])\n    out.push({ json: { date: day(n), business: l.name, step: 'day ' + n, score: l.opportunity, gap: '', message: l[k] || '', link: '', email_subject: '', email_body: '' } });\n}\nreturn out;"
+      },
+      "id": "5d44e403-19e8-4362-8bf5-cf7f55160c43",
+      "name": "Follow-up dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1160,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Peecha: aaj ka plan = today's first messages, best score first, reachable leads on top\nconst today = new Date().toISOString().slice(0, 10);\nconst t = $input.all().filter(x => x.json.step === 'first message');\nconst reach = t.filter(x => x.json.link).concat(t.filter(x => !x.json.link));\nconst plan = reach.map((x, i) => `${i + 1}. ${x.json.business} · score ${x.json.score} · ${x.json.gap}${x.json.link ? '' : ' (no public phone: use the listing)'}`).join('\\n');\nreturn [{ json: { today, plan, follow_ups: $input.all().length - t.length } }, ...$input.all()];"
+      },
+      "id": "4b4ace0f-0f3c-45ed-b850-805d8d9d7c92",
+      "name": "Aaj ka plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "client_machine.csv"
+        }
+      },
+      "id": "eca2aa69-5137-4f6c-9fc6-4b7b8f5c5aa7",
+      "name": "Download CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        700
+      ]
+    }
+  ],
+  "connections": {
+    "Niche + area": {
+      "main": [
+        [
+          {
+            "node": "Your profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your profile": {
+      "main": [
+        [
+          {
+            "node": "Google Maps search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Maps search": {
+      "main": [
+        [
+          {
+            "node": "Clean leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean leads": {
+      "main": [
+        [
+          {
+            "node": "Has website?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has website?": {
+      "main": [
+        [
+          {
+            "node": "Open website",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open website": {
+      "main": [
+        [
+          {
+            "node": "Audit site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit site": {
+      "main": [
+        [
+          {
+            "node": "All audits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No website": {
+      "main": [
+        [
+          {
+            "node": "All audits",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "All audits": {
+      "main": [
+        [
+          {
+            "node": "Rank by gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank by gaps": {
+      "main": [
+        [
+          {
+            "node": "Write pitch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write pitch",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pitch format": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Write pitch",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write pitch": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp link": {
+      "main": [
+        [
+          {
+            "node": "Follow-up dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-up dates": {
+      "main": [
+        [
+          {
+            "node": "Aaj ka plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aaj ka plan": {
+      "main": [
+        [
+          {
+            "node": "Download CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
