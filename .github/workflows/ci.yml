@@ -1,0 +1,78 @@
+name: Client Machine CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Validate & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bytecode compile check
+        run: python -m py_compile .claude/client/jaanch.py .claude/client/meet.py
+
+      - name: Run unit and integrity tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Secret and hygiene check
+        if: runner.os == 'Linux'
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "ERROR: .env must not be committed to git"
+            exit 1
+          fi
+          if grep -rnE "(rk_live_|AIzaSy[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{20,})" . \
+            --exclude-dir=.git --exclude-dir=.github --exclude-dir=tests; then
+            echo "ERROR: Potential secret detected in tracked files"
+            exit 1
+          fi
+
+  package-pack:
+    name: Package Client Machine Pack
+    needs: validate-and-test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build distributable zip
+        run: |
+          mkdir -p dist
+          zip -r dist/client-machine-pack.zip \
+            .claude \
+            samples \
+            n8n \
+            .env.example \
+            .mcp.json \
+            README.md \
+            HOW_TO_USE.md \
+            Client_Machine_Setup_Guide.pdf
+
+      - name: Upload pack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-machine-pack
+          path: dist/client-machine-pack.zip
+          retention-days: 30
